@@ -83,6 +83,21 @@ def small(count):
     return f"fewer than {MIN_GROUP}" if count < MIN_GROUP else str(int(count))
 
 
+def top_two(counts):
+    """Students choosing the two highest answers, or None when that figure would
+    split a merged group or leave fewer than MIN_GROUP on either side."""
+    cut, high, start, held = len(counts) - 2, sum(counts[-2:]), 0, 0
+    starts = []
+    for i, count in enumerate(counts):
+        held += count
+        if held >= MIN_GROUP:
+            starts.append(start)
+            start, held = i + 1, 0
+    if cut not in starts or min(high, sum(counts) - high) < MIN_GROUP:
+        return None
+    return high
+
+
 def low_wellbeing(depleted, stretched):
     """Next to the published groups, an exact sum could reveal one small part."""
     if depleted + stretched < MIN_GROUP:
@@ -230,6 +245,11 @@ def ordered(x, labels):
     return [{"label": g["label"], **share(g["count"], len(x))} for g in groups]
 
 
+def high_share(x):
+    x = x[~np.isnan(x)]
+    return share(top_two([int((x == k).sum()) for k in range(1, 6)]), len(x))
+
+
 def score(d, resamples=40):
     col, n = d["col"], d["n"]
     gse = np.column_stack([col[c] for c in GSE])
@@ -267,8 +287,9 @@ def score(d, resamples=40):
         "label": f'{d["institution"]} · {d["downloaded"]}',
         "institution": d["institution"], "downloaded": d["downloaded"], "n": n,
         "wellbeing": {**mean_ci(col["OB-62"]), "dist": ordered(col["OB-62"], WELLBEING),
-                      "low": low},
-        "clarity": {**mean_ci(col["OB-63"]), "dist": ordered(col["OB-63"], CLARITY)},
+                      "low": low, "high": high_share(col["OB-62"])},
+        "clarity": {**mean_ci(col["OB-63"]), "dist": ordered(col["OB-63"], CLARITY),
+                    "high": high_share(col["OB-63"])},
         "selfBelief": {**mean_ci(total), "alpha": round(a, 2),
                        "items": [mean_ci(col[c]) for c in GSE]},
         "values": [{"name": VALUES[v], **mean_ci(col[v]), "top3": share(t, n)}

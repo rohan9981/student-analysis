@@ -59,6 +59,13 @@ class Privacy(unittest.TestCase):
         self.assertEqual(s.low_wellbeing(15, 3), "10 or more")
         self.assertEqual(s.low_wellbeing(15, 12), "27")
 
+    def test_top_two_never_splits_a_merged_group(self):
+        self.assertEqual(s.top_two([4, 3, 27, 20, 51]), 71)
+        self.assertIsNone(s.top_two([20, 20, 5, 8, 50]))   # 3 and 4 are merged
+        self.assertIsNone(s.top_two([1, 2, 3, 40, 50]))    # too few on the low side
+        self.assertIsNone(s.top_two([20, 20, 20, 4, 3]))   # too few on the high side
+        self.assertEqual(s.top_two([20, 20, 20, 12, 3]), 15)  # small top answer joins 4
+
     def test_output_has_no_ids_or_small_counts(self):
         with tempfile.TemporaryDirectory() as t:
             out = s.build([workbook(Path(t) / "a.xlsx")], resamples=2)
