@@ -320,7 +320,7 @@ def build(paths, resamples=40):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("files", nargs="*", type=Path)
-    ap.add_argument("--out", type=Path, default=ROOT / "src/data/cohorts.json")
+    ap.add_argument("--out", type=Path, default=ROOT / "app/src/data/cohorts.json")
     args = ap.parse_args()
     files = args.files or sorted(p for p in (ROOT.parent / "access").glob("*.xlsx")
                                  if not p.name.startswith("~$"))

@@ -8,7 +8,8 @@
     "test": "python -m unittest discover -s pipeline -v",
     "dev": "vite",
     "build": "vite build",
-    "refresh": "npm run score && npm run build"
+    "refresh": "npm run score && npm run build",
+    "page": "node -e \"fs.copyFileSync('dist/index.html','index.html')\""
   },
   "dependencies": {
     "react": "^19.3.1",

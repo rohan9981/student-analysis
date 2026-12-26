@@ -2,5 +2,5 @@ node_modules/
 dist/
 __pycache__/
 # cohort results: totals only, but still not for git
-src/data/*.json
+app/src/data/*.json
 *.xlsx

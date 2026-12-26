@@ -12,5 +12,9 @@ Exports are cumulative: if two files share students, scoring stops. Keep only th
 **Test:** `npm test`
 
 - `pipeline/score.py` checks and scores the Excel files and writes cohort totals only.
-- `src/` is the React and Tailwind page.
+- `app/` is the React and Tailwind page.
+- `index.html` is the built page that GitHub Pages shows. It is public.
+
+**Update the live page:** `npm run refresh`, check `dist/index.html`, then `npm run page`, commit and push.
+
 - Answer groups under 10 are merged or hidden (`MIN_GROUP` in `score.py`).
