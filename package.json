@@ -1,0 +1,24 @@
+{
+  "name": "igniq-cohort-dashboard",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "score": "python pipeline/score.py",
+    "test": "python -m unittest discover -s pipeline -v",
+    "dev": "vite",
+    "build": "vite build",
+    "refresh": "npm run score && npm run build"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@vitejs/plugin-react": "^6.4.0",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.6",
+    "vite-plugin-singlefile": "^2.3.4"
+  }
+}

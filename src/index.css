@@ -1,0 +1,18 @@
+@import "tailwindcss";
+
+/* IGNIQ brand colours */
+@theme {
+  --font-sans: "Inter", "Segoe UI", system-ui, sans-serif;
+  --color-navy: #0b1a2e;
+  --color-navy2: #17375d;
+  --color-cream: #fbf8f1;
+  --color-edge: #e8e1d4;
+  --color-ink: #0b1a2e;
+  --color-ink2: #44566b;
+  --color-teal: #0d9488;
+  --color-tealsoft: #99d5cf;
+}
+
+body {
+  @apply bg-cream text-ink font-sans antialiased;
+}
