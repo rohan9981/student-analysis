@@ -1,5 +1,7 @@
 # IGNIQ cohort dashboard
 
+**Live dashboard:** https://rohan9981.github.io/student-analysis/
+
 Open `dist/index.html` in a browser. It is one file and works offline.
 
 **First time on a computer:** `pip install openpyxl numpy scikit-learn`, then `npm install`.
